@@ -1,0 +1,24 @@
+{
+  "case_id": "demo-membrane",
+  "figure_type": "apparatus",
+  "title": "Membrane separation bench (example)",
+  "zones": ["feed", "membrane", "permeate"],
+  "entities": [
+    {"id": "p101", "label": "P-101", "type": "equipment", "group": "feed",
+     "source": {"file": "example-source", "quote": "feed pump P-101"}},
+    {"id": "m101", "label": "M-101", "type": "equipment", "group": "membrane",
+     "source": {"file": "example-source", "quote": "hollow-fibre membrane module M-101"}},
+    {"id": "perm", "label": "Permeate", "type": "material", "group": "permeate",
+     "source": {"file": "example-source", "quote": "permeate is collected"}},
+    {"id": "ret", "label": "Retentate", "type": "waste", "group": "permeate",
+     "source": {"file": "example-source", "quote": "retentate is recycled"}}
+  ],
+  "relations": [
+    {"id": "r1", "from": "p101", "to": "m101", "type": "flow", "direction": "forward",
+     "source": {"file": "example-source", "quote": "feed is pumped into M-101"}},
+    {"id": "r2", "from": "m101", "to": "perm", "type": "flow", "direction": "forward",
+     "source": {"file": "example-source", "quote": "permeate is collected"}},
+    {"id": "r3", "from": "m101", "to": "ret", "type": "recycle", "direction": "backward",
+     "source": {"file": "example-source", "quote": "retentate is recycled"}}
+  ]
+}
