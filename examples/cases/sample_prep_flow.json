@@ -1,0 +1,26 @@
+{
+  "case_id": "demo-flow",
+  "figure_type": "flowchart",
+  "title": "Sample preparation flow (example)",
+  "phases": ["main"],
+  "entities": [
+    {"id": "s1", "label": "Weigh 100 mg sample", "type": "step", "step_number": 1, "group": "main",
+     "source": {"file": "example-source", "quote": "weigh 100 mg"}},
+    {"id": "s2", "label": "Dissolve in 10 mL water", "type": "step", "step_number": 2, "group": "main",
+     "source": {"file": "example-source", "quote": "dissolve in 10 mL water"}},
+    {"id": "d1", "label": "Clear solution?", "type": "decision", "group": "main",
+     "source": {"file": "example-source", "quote": "if the solution is not clear"}},
+    {"id": "s3", "label": "Filter and measure", "type": "step", "step_number": 3, "group": "main",
+     "source": {"file": "example-source", "quote": "filter and measure"}}
+  ],
+  "relations": [
+    {"id": "r1", "from": "s1", "to": "s2", "type": "sequence", "direction": "forward",
+     "source": {"file": "example-source", "quote": "weigh, then dissolve"}},
+    {"id": "r2", "from": "s2", "to": "d1", "type": "sequence", "direction": "forward",
+     "source": {"file": "example-source", "quote": "check the solution"}},
+    {"id": "r3", "from": "d1", "to": "s3", "type": "branch", "direction": "forward",
+     "source": {"file": "example-source", "quote": "if clear, proceed"}},
+    {"id": "r4", "from": "d1", "to": "s2", "type": "loop", "direction": "backward",
+     "source": {"file": "example-source", "quote": "if not clear, repeat"}}
+  ]
+}
