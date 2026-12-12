@@ -1,0 +1,28 @@
+{
+  "case_id": "demo-roadmap",
+  "figure_type": "roadmap",
+  "title": "Research roadmap (example)",
+  "stages": ["Stage 1", "Stage 2", "Stage 3"],
+  "entities": [
+    {"id": "st1", "label": "Synthesis", "type": "stage", "group": "Stage 1",
+     "source": {"file": "example-source", "quote": "stage 1: synthesis"}},
+    {"id": "m1", "label": "M1: pure compound", "type": "milestone", "group": "Stage 1",
+     "source": {"file": "example-source", "quote": "milestone: pure compound"}},
+    {"id": "st2", "label": "Characterization", "type": "stage", "group": "Stage 2",
+     "source": {"file": "example-source", "quote": "stage 2: characterization"}},
+    {"id": "m2", "label": "M2: structure confirmed", "type": "milestone", "group": "Stage 2",
+     "source": {"file": "example-source", "quote": "milestone: structure confirmed"}},
+    {"id": "st3", "label": "Activity assay", "type": "stage", "group": "Stage 3",
+     "source": {"file": "example-source", "quote": "stage 3: activity assay"}},
+    {"id": "t3", "label": "IC50 < 1 µM", "type": "target", "group": "Stage 3",
+     "source": {"file": "example-source", "quote": "target: IC50 < 1 µM"}}
+  ],
+  "relations": [
+    {"id": "r1", "from": "st1", "to": "st2", "type": "sequence", "direction": "forward",
+     "source": {"file": "example-source", "quote": "synthesis precedes characterization"}},
+    {"id": "r2", "from": "st2", "to": "st3", "type": "sequence", "direction": "forward",
+     "source": {"file": "example-source", "quote": "characterization precedes activity assay"}},
+    {"id": "r3", "from": "st3", "to": "st1", "type": "dependency", "direction": "backward",
+     "source": {"file": "example-source", "quote": "assay depends on the synthesized batch"}}
+  ]
+}
